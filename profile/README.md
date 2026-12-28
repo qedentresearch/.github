@@ -1,0 +1,49 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/witnessresearch/.github/main/assets/logo.jpg" alt="Witness Research" width="520" />
+</p>
+
+<p align="center">
+  <em>Independent research across mathematics, formal verification, and high-performance systems.<br />
+  Every finding ships with an explicit, zero-dependency witness.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/witnessresearch/witnesses"><b>Verified Exhibits</b></a> &nbsp;·&nbsp;
+  <a href="mailto:witnessresearchlive@gmail.com"><b>Contact</b></a>
+</p>
+
+---
+
+### Verify Everything Locally (Zero Dependencies)
+
+```bash
+git clone https://github.com/witnessresearch/witnesses.git
+cd witnesses && bash verify_all.sh
+```
+
+---
+
+### Findings *(Verified Mathematical Objects & Bounds)*
+
+| Exhibit | Domain | Certified Result | Verification |
+| :--- | :--- | :--- | :--- |
+| **[`[92, 9, 66]_8` Linear Code](https://github.com/witnessresearch/witnesses/tree/main/01_codetables_F8_92_9_66)** | Coding Theory | Bordered 13-QC code over $\mathbb{F}_8$ improving `codetables.de` lower bound (`65 → 66`); `A_66 = 4732` | Exhaustive $8^9 - 1$ C++ check + Magma script |
+| **[12 Equal-Circle Packings](https://github.com/witnessresearch/witnesses/tree/main/02_packomania_12_records)** | Discrete Geometry | 8 unit-square (`csq746..947`) & 4 unit-circle (`cci936..1087`) Packomania candidates | 60-digit exact `Decimal`, `11,075` circles, `5,169,978` pairs, `0` overlaps |
+| **[24 Optimal $(n, w, 1)$-OOCs](https://github.com/witnessresearch/witnesses/tree/main/03_ooc_24_records)** | Combinatorial Designs | Johnson-bound packings for $w \in \{5, 6, 7\}$ incl. $n \in \{143, 144, 146, 163, 167\}$ | `0` cyclic difference collisions, `24/24` SHA-256 match |
+| **[11 Low-PSL Sequences](https://github.com/witnessresearch/witnesses/tree/main/04_low_psl_11_records)** | Sequence Design | `PSL = 11` to `N = 311`, `PSL = 12` to `N = 352`, `PSL = 13` at `N ∈ {390, 400, 405}` | Exact integer autocorrelation across `3,855` lags |
+| **[28 Finite $B_3$ & $B_2[g]$ Sets](https://github.com/witnessresearch/witnesses/tree/main/05_sidon_28_records)** | Additive Combinatorics | 10 $B_3$ (`k = 29..38`, `D(29) ≤ 15504`, `D(30) ≤ 17023`), 12 $B_2[2]$, 6 $B_2[3]$ | Exhaustive unordered $h$-sum multiplicity check |
+| **[15 3-AP-Free Sets ($r_3$)](https://github.com/witnessresearch/witnesses/tree/main/06_r3_15_records)** | Additive Combinatorics | 10 modular sets (incl. `m(81) ≤ 825`) & 5 integer milestones (`a(78) ≤ 470` to `a(1024) ≤ 25948`) | Exhaustive check over `744,133` pairs (`0` violations) |
+
+---
+
+### Projects *(Open-Source Systems & Formal Verification)*
+
+* **[`witnessresearch/witnesses`](https://github.com/witnessresearch/witnesses)** — Canonical zero-dependency witness archive and verification suite *(Live)*.
+* **Lean 4 Network Flow Theory (`NetworkFlowFormal`)** — 2,399 LOC (`0` `sorry`s) covering `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem *(Upstream `mathlib4` PR series in preparation)*.
+* **AVX-512 IFMA-52 & Opmask Fusion (`libdivide`)** — Surgical 149-line radix-$2^{52}$ `vpmadd52` multiplication and opmask-predicated division optimization *(Upstream PR in preparation)*.
+* **Port-0 GFNI Exact Classification (`simdjson`)** — Surgical 20-line GF($2)^8$ affine subspace patch offloading structural operator lookup off Port 5 *(Upstream PR in preparation)*.
+* **Correctly-Rounded Vector Math (`cr-simd-math`)** — Zero-gather AVX-512 & AVX2 binary32 elementary kernels (`cbrtf`, `rsqrtf`, `exp10f`, `log2f`, `log10f`, `asinf`, `acosf`) *(Standalone release in preparation)*.
+
+---
+
+<sub>**Witness Research** · Founded by Aarav Shah · `witnessresearchlive@gmail.com`</sub>
