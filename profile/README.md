@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://witnessresearch.vercel.app"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/witnessresearch/witnesses"><b>Verified Exhibits</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/witnessresearch/network-flow-lean4"><b>Lean 4 Network Flow</b></a> &nbsp;·&nbsp;
   <a href="mailto:witnessresearchlive@gmail.com"><b>Contact</b></a>
@@ -38,6 +39,9 @@ cd witnesses && bash verify_all.sh
 | **[11 Low-PSL Sequences](https://github.com/witnessresearch/witnesses/tree/main/04_low_psl_11_records)** | Sequence Design | `PSL = 11` to `N = 311`, `PSL = 12` to `N = 352`, `PSL = 13` at `N ∈ {390, 400, 405}` | Exact integer autocorrelation across `3,855` lags |
 | **[28 Finite $B_3$ & $B_2[g]$ Sets](https://github.com/witnessresearch/witnesses/tree/main/05_sidon_28_records)** | Additive Combinatorics | 10 $B_3$ (`k = 29..38`, `D(29) ≤ 15504`, `D(30) ≤ 17023`), 12 $B_2[2]$, 6 $B_2[3]$ | Exhaustive unordered $h$-sum multiplicity check |
 | **[15 3-AP-Free Sets ($r_3$)](https://github.com/witnessresearch/witnesses/tree/main/06_r3_15_records)** | Additive Combinatorics | 10 modular sets (incl. `m(81) ≤ 825`) & 5 integer milestones (`a(78) ≤ 470` to `a(1024) ≤ 25948`) | Exhaustive check over `744,133` pairs (`0` violations) |
+| **[Signed Ramsey Two-Graphs](https://github.com/witnessresearch/witnesses/tree/main/07_signed_ramsey_twographs)** | Algebraic Combinatorics | $r_\pm(5, 8) \ge 29$ ($\mathrm{Sp}(6,2)$ & $\mathrm{PGU}_3(3)$) and Conway $\mathrm{Co}_3$ $\implies r_\pm(7, 24) \ge 277$ | All-28-root Python check + exact C++ constructors |
+| **[Erdős #301 / OEIS `A390394`](https://github.com/witnessresearch/witnesses/tree/main/08_erdos_301_a390394)** | Egyptian Fractions | Extends `A390394` to $N = 77$: $g(73..77) = 54, 55, 55, 56, 56$ | Exact Python `Fraction` + $p$-adic / MITM check |
+| **[Erdős #1052 (Unitary Perfect)](https://github.com/witnessresearch/witnesses/tree/main/09_erdos_1052_unitary_perfect)** | Number Theory | Proves $\max_{p^e \parallel n} p^e > 10^9$ for any 6th unitary perfect number | Exact rational/2-adic B&B + 67-line verifier |
 
 ---
 
@@ -51,4 +55,4 @@ cd witnesses && bash verify_all.sh
 
 ---
 
-<sub>**Witness Research** · Founded by Aarav Shah · `witnessresearchlive@gmail.com`</sub>
+<sub>**Witness Research** · [witnessresearch.vercel.app](https://witnessresearch.vercel.app) · Founded by Aarav Shah · `witnessresearchlive@gmail.com`</sub>
