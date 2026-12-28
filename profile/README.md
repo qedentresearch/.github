@@ -8,7 +8,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml"><img src="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml/badge.svg" alt="Verify All Witnesses" /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/witnessresearch/witnesses"><b>Verified Exhibits</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/witnessresearch/network-flow-lean4"><b>Lean 4 Network Flow</b></a> &nbsp;·&nbsp;
   <a href="mailto:witnessresearchlive@gmail.com"><b>Contact</b></a>
 </p>
 
@@ -38,8 +43,8 @@ cd witnesses && bash verify_all.sh
 
 ### Projects *(Open-Source Systems & Formal Verification)*
 
-* **[`witnessresearch/witnesses`](https://github.com/witnessresearch/witnesses)** — Canonical zero-dependency witness archive and verification suite *(Live)*.
-* **Lean 4 Network Flow Theory (`NetworkFlowFormal`)** — 2,399 LOC (`0` `sorry`s) covering `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem *(Upstream `mathlib4` PR series in preparation)*.
+* **[`witnessresearch/witnesses`](https://github.com/witnessresearch/witnesses)** — Canonical zero-dependency witness archive and GitHub-Actions-verified suite *(Live)*.
+* **[`witnessresearch/network-flow-lean4`](https://github.com/witnessresearch/network-flow-lean4)** — 2,399 LOC (`0` `sorry`s) Lean 4 formalization of `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem *(Live; upstream `mathlib4` PR series in preparation)*.
 * **AVX-512 IFMA-52 & Opmask Fusion (`libdivide`)** — Surgical 149-line radix-$2^{52}$ `vpmadd52` multiplication and opmask-predicated division optimization *(Upstream PR in preparation)*.
 * **Port-0 GFNI Exact Classification (`simdjson`)** — Surgical 20-line GF($2)^8$ affine subspace patch offloading structural operator lookup off Port 5 *(Upstream PR in preparation)*.
 * **Correctly-Rounded Vector Math (`cr-simd-math`)** — Zero-gather AVX-512 & AVX2 binary32 elementary kernels (`cbrtf`, `rsqrtf`, `exp10f`, `log2f`, `log10f`, `asinf`, `acosf`) *(Standalone release in preparation)*.
