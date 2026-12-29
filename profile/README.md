@@ -11,6 +11,8 @@
   <a href="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml"><img src="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml/badge.svg" alt="Verify All Witnesses" /></a>
   &nbsp;
   <a href="https://github.com/witnessresearch/tensorzip/actions/workflows/ci.yml"><img src="https://github.com/witnessresearch/tensorzip/actions/workflows/ci.yml/badge.svg" alt="TensorZip CI" /></a>
+  &nbsp;
+  <a href="https://github.com/witnessresearch/bandalign/actions/workflows/ci.yml"><img src="https://github.com/witnessresearch/bandalign/actions/workflows/ci.yml/badge.svg" alt="BandAlign CI" /></a>
 </p>
 
 <p align="center">
@@ -32,6 +34,7 @@
 | **[`zk-ifma52`](https://github.com/witnessresearch/zk-ifma52)** | Zero-Knowledge / Curves | Header-only C++20 AVX-512IFMA-52 BLS12-381 & BN254 MSM beating live `supranational/blst` ADX assembly by **1.77×–2.71×** (**64.4%** IFMA Port-0/5 roof, `0` spills) | 21,440 boundary + 3M random field checks + all adversarial EC traps + ASan/UBSan |
 | **[`acopf-fast-solver`](https://github.com/witnessresearch/acopf-fast-solver)** | Energy / Optimization | C++20/AVX-512 condensed 4×4 block-sparse $LDL^T$ non-convex AC-OPF beating live C++ IPOPT (MUMPS) by **2.5×–244.5×** across 7 PGLib grids (118–9,241 buses) | Independent 75-line physics verifier (`<= 1.67e-7 p.u.`, `< 0.000004%` cost gap) |
 | **[`optcert`](https://github.com/witnessresearch/optcert)** | Compilers / Verification | Z3-`UNSAT` + `perf_event_open` PMU cross-compiler (GCC + Clang + `llvm-mca`) superoptimizer with honest Class A/B separation & negative controls | 6 standalone Z3 `UNSAT` verifiers + 1.2M C checks + upstream `zlib-ng` PR |
+| **[`bandalign`](https://github.com/witnessresearch/bandalign)** | Genomics / Algorithms | Exact single-header C++20 `SeedCert-AStarWFA` + AVX-512BW banded Gotoh aligner: **301.9 GCUPS** (`1.6 kb`), **381.2 GCUPS** (`512 kb`, **1.80×** over v2, exact CIGAR traceback) | 223,190 bit-exact cases + 500 adversarial traps + ASan/UBSan + green CI |
 | **[`mx-optrot-32`](https://github.com/witnessresearch/mx-optrot-32)** | AI Quantization | Exact Binary Grid-Difference Theorem + `FWHT32` for OCP MXFP4: **-89.1% PPL loss** vs OCP RTN (`SmolLM2-135M`), **-41% to -68% NMSE** on real `Qwen2.5-7B` weights | 1M-block (128M encodings) bit-exact AVX-512 verification (`0` NaN/Inf) |
 | **[`network-flow-lean4`](https://github.com/witnessresearch/network-flow-lean4)** | Formal Verification | 2,399 LOC (`0` `sorry`) Lean 4 formalization of `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem | Zero-`sorry` Lean 4 build |
 
@@ -39,11 +42,14 @@
 
 ### Live Upstream Contributions (`@aarav-shah2010`)
 
-- **PyTorch (`pytorch/pytorch`):** [PR #211856](https://github.com/pytorch/pytorch/pull/211856) (`F.gelu(approximate='tanh')` backward `0 * inf = NaN` fix on CPU/CUDA) · [PR #211857](https://github.com/pytorch/pytorch/pull/211857) (`torch.special.sinc` backward `float16` overflow fix)
+- **PyTorch (`pytorch/pytorch`):** [PR #211856](https://github.com/pytorch/pytorch/pull/211856) ([Issue #211859](https://github.com/pytorch/pytorch/issues/211859), `F.gelu(approximate='tanh')` backward `0 * inf = NaN` fix on CPU/CUDA) · [PR #211857](https://github.com/pytorch/pytorch/pull/211857) ([Issue #211860](https://github.com/pytorch/pytorch/issues/211860), `torch.special.sinc` backward `float16` overflow fix)
 - **SciPy (`scipy/scipy`):** [PR #27497](https://github.com/scipy/scipy/pull/27497) (`stats.t._logcdf` / `_logsf` log-domain continued fraction fixing tail `-inf` underflow & `df = inf`)
 - **Minimap2 (`lh3/minimap2`):** [PR #1383](https://github.com/lh3/minimap2/pull/1383) (runtime-dispatched bit-exact AVX-512BW `ksw_extd2` & AVX-512F `mg_lchain_dp`: **1.86× ONT / 1.39× HiFi** default `make`, 100% byte-identical SAM)
 - **zlib-ng (`zlib-ng/zlib-ng`):** [PR #2650](https://github.com/zlib-ng/zlib-ng/pull/2650) (GFNI `vgf2p8affineqb` `zng_bitreverse16`, Z3 `UNSAT` verified)
+- **BLAKE3 (`BLAKE3-team/BLAKE3`):** [PR #616](https://github.com/BLAKE3-team/BLAKE3/pull/616) (branchless `(1ULL << 63) >> __builtin_clzll(x | 1ULL)` for `round_down_to_power_of_2`, Z3 `UNSAT` + dual-compiler PMU verified)
+- **libdivide (`ridiculousfish/libdivide`):** [PR #186](https://github.com/ridiculousfish/libdivide/pull/186) (AVX-512IFMA 6-instruction `vpmadd52` radix-$2^{52}$ fast path for `libdivide_mullhi_u64_vec512`, Z3 `UNSAT` verified)
 - **Google DeepMind (`google-deepmind/formal-conjectures`):** [PR #12744](https://github.com/google-deepmind/formal-conjectures/pull/12744) (Kourovka 1.5, Lean 4 `v4.36.0`) · [PR #12745](https://github.com/google-deepmind/formal-conjectures/pull/12745) (Kourovka 1.31, Lean 4 `v4.36.0`)
+- **LLVM (`llvm/llvm-project`):** [Issue #257277](https://github.com/llvm/llvm-project/issues/257277) (`[X86][SelectionDAG]` `LegalizeTypes` SIGSEGV + silent wrong-code miscompilation on `select <N x i1>` for non-byte-aligned `N > 16`)
 - **Microsoft Research Z3 (`Z3Prover/z3`):** [Issue #12379](https://github.com/Z3Prover/z3/issues/12379) (4-line `SIGSEGV` in `bv1-blast`) · [Issue #12380](https://github.com/Z3Prover/z3/issues/12380) (4 assertion crashes in `sls-smt` / `qfbv-sls`)
 
 ---
