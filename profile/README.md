@@ -50,7 +50,7 @@
 - **libdivide (`ridiculousfish/libdivide`):** [PR #186](https://github.com/ridiculousfish/libdivide/pull/186) (AVX-512IFMA 6-instruction `vpmadd52` radix-$2^{52}$ fast path for `libdivide_mullhi_u64_vec512`, Z3 `UNSAT` verified)
 - **Google DeepMind (`google-deepmind/formal-conjectures`):** [PR #12744](https://github.com/google-deepmind/formal-conjectures/pull/12744) (Kourovka 1.5, Lean 4 `v4.36.0`) · [PR #12745](https://github.com/google-deepmind/formal-conjectures/pull/12745) (Kourovka 1.31, Lean 4 `v4.36.0`)
 - **LLVM (`llvm/llvm-project`):** [Issue #257277](https://github.com/llvm/llvm-project/issues/257277) (`[X86][SelectionDAG]` `LegalizeTypes` SIGSEGV + silent wrong-code miscompilation on `select <N x i1>` for non-byte-aligned `N > 16`)
-- **Microsoft Research Z3 (`Z3Prover/z3`):** [Issue #12379](https://github.com/Z3Prover/z3/issues/12379) (4-line `SIGSEGV` in `bv1-blast`) · [Issue #12380](https://github.com/Z3Prover/z3/issues/12380) (4 assertion crashes in `sls-smt` / `qfbv-sls`)
+- **Microsoft Research Z3 (`Z3Prover/z3`):** [Issue #12379](https://github.com/Z3Prover/z3/issues/12379) (**Fixed upstream** in [#12393](https://github.com/Z3Prover/z3/pull/12393), `18ad454`, `bv1-blast` OOB extract) · [Issue #12380](https://github.com/Z3Prover/z3/issues/12380) (**Fixed upstream** in [#12395](https://github.com/Z3Prover/z3/pull/12395), `887d515`, `sls-smt` / `qfbv-sls` crashes)
 
 ---
 
