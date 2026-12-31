@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/witnessresearch/.github/main/assets/logo.jpg" alt="Witness Research" width="520" />
-</p>
+<h1 align="center">Qedent Research</h1>
 
 <p align="center">
   <em>Formally verified, silicon-limit systems and mathematics.<br />
@@ -42,8 +40,7 @@
 
 ### Live Upstream Contributions (`@aarav-shah2010`)
 
-- **PyTorch (`pytorch/pytorch`):** [PR #211856](https://github.com/pytorch/pytorch/pull/211856) ([Issue #211859](https://github.com/pytorch/pytorch/issues/211859), `F.gelu(approximate='tanh')` backward `0 * inf = NaN` fix on CPU/CUDA) · [PR #211857](https://github.com/pytorch/pytorch/pull/211857) ([Issue #211860](https://github.com/pytorch/pytorch/issues/211860), `torch.special.sinc` backward `float16` overflow fix)
-- **SciPy (`scipy/scipy`):** [PR #27497](https://github.com/scipy/scipy/pull/27497) (`stats.t._logcdf` / `_logsf` log-domain continued fraction fixing tail `-inf` underflow & `df = inf`)
+- **PyTorch (`pytorch/pytorch`):** [PR #211856](https://github.com/pytorch/pytorch/pull/211856) ([Issue #211859](https://github.com/pytorch/pytorch/issues/211859), `F.gelu(approximate='tanh')` backward `0 * inf = NaN` fix on CPU/CUDA, EasyCLA green) · [PR #211857](https://github.com/pytorch/pytorch/pull/211857) ([Issue #211860](https://github.com/pytorch/pytorch/issues/211860), `torch.special.sinc` backward `float16` overflow fix, EasyCLA green)
 - **Minimap2 (`lh3/minimap2`):** [PR #1383](https://github.com/lh3/minimap2/pull/1383) (runtime-dispatched bit-exact AVX-512BW `ksw_extd2` & AVX-512F `mg_lchain_dp`: **1.86× ONT / 1.39× HiFi** default `make`, 100% byte-identical SAM)
 - **zlib-ng (`zlib-ng/zlib-ng`):** [PR #2650](https://github.com/zlib-ng/zlib-ng/pull/2650) (GFNI `vgf2p8affineqb` `zng_bitreverse16`, Z3 `UNSAT` verified)
 - **BLAKE3 (`BLAKE3-team/BLAKE3`):** [PR #616](https://github.com/BLAKE3-team/BLAKE3/pull/616) (branchless `(1ULL << 63) >> __builtin_clzll(x | 1ULL)` for `round_down_to_power_of_2`, Z3 `UNSAT` + dual-compiler PMU verified)
@@ -74,4 +71,4 @@ git clone https://github.com/witnessresearch/witnesses.git && bash witnesses/ver
 
 ---
 
-<sub>**Witness Research** · [witnessresearch.vercel.app](https://witnessresearch.vercel.app) · Founded by Aarav Shah · `witnessresearchlive@gmail.com`</sub>
+<sub>**Qedent Research** (formerly Witness Research) · [witnessresearch.vercel.app](https://witnessresearch.vercel.app) · Founded by Aarav Shah · `witnessresearchlive@gmail.com`</sub>
