@@ -6,17 +6,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml"><img src="https://github.com/witnessresearch/witnesses/actions/workflows/verify.yml/badge.svg" alt="Verify All Witnesses" /></a>
+  <a href="https://github.com/qedentresearch/witnesses/actions/workflows/verify.yml"><img src="https://github.com/qedentresearch/witnesses/actions/workflows/verify.yml/badge.svg" alt="Verify All Witnesses" /></a>
   &nbsp;
-  <a href="https://github.com/witnessresearch/tensorzip/actions/workflows/ci.yml"><img src="https://github.com/witnessresearch/tensorzip/actions/workflows/ci.yml/badge.svg" alt="TensorZip CI" /></a>
+  <a href="https://github.com/qedentresearch/tensorzip/actions/workflows/ci.yml"><img src="https://github.com/qedentresearch/tensorzip/actions/workflows/ci.yml/badge.svg" alt="TensorZip CI" /></a>
   &nbsp;
-  <a href="https://github.com/witnessresearch/bandalign/actions/workflows/ci.yml"><img src="https://github.com/witnessresearch/bandalign/actions/workflows/ci.yml/badge.svg" alt="BandAlign CI" /></a>
+  <a href="https://github.com/qedentresearch/bandalign/actions/workflows/ci.yml"><img src="https://github.com/qedentresearch/bandalign/actions/workflows/ci.yml/badge.svg" alt="BandAlign CI" /></a>
 </p>
 
 <p align="center">
   <a href="https://witnessresearch.vercel.app"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/witnessresearch/tensorzip"><b>TensorZip</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/witnessresearch/witnesses"><b>Verified Exhibits</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/qedentresearch/tensorzip"><b>TensorZip</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/qedentresearch/witnesses"><b>Verified Exhibits</b></a> &nbsp;·&nbsp;
   <a href="mailto:witnessresearchlive@gmail.com"><b>Contact</b></a>
 </p>
 
@@ -26,15 +26,15 @@
 
 | Repository | Domain | Verified Result | Verification |
 | :--- | :--- | :--- | :--- |
-| **[`tensorzip`](https://github.com/witnessresearch/tensorzip)** | AI Storage / Compression | Lossless BF16/FP16 `.safetensors` codec (`ROL1` + 32-way AVX-512 rANS, 4-tier AVX-512/AVX2/NEON/Scalar): **+17.7% ratio vs `zstd -19`**, **3.2× faster decode & 2.1× faster compress vs `zstd -3`** | 100% SHA-256 on 833 MB real HF models, 23/23 CI torture tests (Release + ASan/UBSan + ARM64 NEON) |
-| **[`varint-avx512-zerolut`](https://github.com/witnessresearch/varint-avx512-zerolut)** | Serialization / Systems | `0 B`-LUT branchless AVX-512 VBMI2 packed varint codec: **13.51× faster** than live `google/protobuf` (`3.49 GB/s`), **41× fewer L1d misses** than MaskedVByte 12b LUT | All `2^16` masks (524k evals) + 10M `PROT_NONE` guard-page fuzz + `perf_event_open` PMU |
-| **[`mlkem-avx512-verified`](https://github.com/witnessresearch/mlkem-avx512-verified)** | Post-Quantum Crypto | Zero-spill 8-ZMM AVX-512 NIST FIPS 203 ML-KEM-768 beating live `pq-code-package/mlkem-native` end-to-end (**1.12× Encaps**, **1.36× InvNTT**, **2.05× `rej_uniform`**) | **26/26 Z3 `UNSAT`** proofs + NIST FIPS 203 KAT + `objdump` CT + **60M-trace `dudect`** |
-| **[`zk-ifma52`](https://github.com/witnessresearch/zk-ifma52)** | Zero-Knowledge / Curves | Header-only C++20 AVX-512IFMA-52 BLS12-381 & BN254 MSM beating live `supranational/blst` ADX assembly by **1.77×–2.71×** (**64.4%** IFMA Port-0/5 roof, `0` spills) | 21,440 boundary + 3M random field checks + all adversarial EC traps + ASan/UBSan |
-| **[`acopf-fast-solver`](https://github.com/witnessresearch/acopf-fast-solver)** | Energy / Optimization | C++20/AVX-512 condensed 4×4 block-sparse $LDL^T$ non-convex AC-OPF beating live C++ IPOPT (MUMPS) by **2.5×–244.5×** across 7 PGLib grids (118–9,241 buses) | Independent 75-line physics verifier (`<= 1.67e-7 p.u.`, `< 0.000004%` cost gap) |
-| **[`optcert`](https://github.com/witnessresearch/optcert)** | Compilers / Verification | Z3-`UNSAT` + `perf_event_open` PMU cross-compiler (GCC + Clang + `llvm-mca`) superoptimizer with honest Class A/B separation & negative controls | 6 standalone Z3 `UNSAT` verifiers + 1.2M C checks + upstream `zlib-ng` PR |
-| **[`bandalign`](https://github.com/witnessresearch/bandalign)** | Genomics / Algorithms | Exact single-header C++20 `SeedCert-AStarWFA` + AVX-512BW banded Gotoh aligner: **301.9 GCUPS** (`1.6 kb`), **381.2 GCUPS** (`512 kb`, **1.80×** over v2, exact CIGAR traceback) | 223,190 bit-exact cases + 500 adversarial traps + ASan/UBSan + green CI |
-| **[`mx-optrot-32`](https://github.com/witnessresearch/mx-optrot-32)** | AI Quantization | Exact Binary Grid-Difference Theorem + `FWHT32` for OCP MXFP4: **-89.1% PPL loss** vs OCP RTN (`SmolLM2-135M`), **-41% to -68% NMSE** on real `Qwen2.5-7B` weights | 1M-block (128M encodings) bit-exact AVX-512 verification (`0` NaN/Inf) |
-| **[`network-flow-lean4`](https://github.com/witnessresearch/network-flow-lean4)** | Formal Verification | 2,399 LOC (`0` `sorry`) Lean 4 formalization of `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem | Zero-`sorry` Lean 4 build |
+| **[`tensorzip`](https://github.com/qedentresearch/tensorzip)** | AI Storage / Compression | Lossless BF16/FP16 `.safetensors` codec (`ROL1` + 32-way AVX-512 rANS, 4-tier AVX-512/AVX2/NEON/Scalar): **+17.7% ratio vs `zstd -19`**, **3.2× faster decode & 2.1× faster compress vs `zstd -3`** | 100% SHA-256 on 833 MB real HF models, 23/23 CI torture tests (Release + ASan/UBSan + ARM64 NEON) |
+| **[`varint-avx512-zerolut`](https://github.com/qedentresearch/varint-avx512-zerolut)** | Serialization / Systems | `0 B`-LUT branchless AVX-512 VBMI2 packed varint codec: **13.51× faster** than live `google/protobuf` (`3.49 GB/s`), **41× fewer L1d misses** than MaskedVByte 12b LUT | All `2^16` masks (524k evals) + 10M `PROT_NONE` guard-page fuzz + `perf_event_open` PMU |
+| **[`mlkem-avx512-verified`](https://github.com/qedentresearch/mlkem-avx512-verified)** | Post-Quantum Crypto | Zero-spill 8-ZMM AVX-512 NIST FIPS 203 ML-KEM-768 beating live `pq-code-package/mlkem-native` end-to-end (**1.12× Encaps**, **1.36× InvNTT**, **2.05× `rej_uniform`**) | **26/26 Z3 `UNSAT`** proofs + NIST FIPS 203 KAT + `objdump` CT + **60M-trace `dudect`** |
+| **[`zk-ifma52`](https://github.com/qedentresearch/zk-ifma52)** | Zero-Knowledge / Curves | Header-only C++20 AVX-512IFMA-52 BLS12-381 & BN254 MSM beating live `supranational/blst` ADX assembly by **1.77×–2.71×** (**64.4%** IFMA Port-0/5 roof, `0` spills) | 21,440 boundary + 3M random field checks + all adversarial EC traps + ASan/UBSan |
+| **[`acopf-fast-solver`](https://github.com/qedentresearch/acopf-fast-solver)** | Energy / Optimization | C++20/AVX-512 condensed 4×4 block-sparse $LDL^T$ non-convex AC-OPF beating live C++ IPOPT (MUMPS) by **2.5×–244.5×** across 7 PGLib grids (118–9,241 buses) | Independent 75-line physics verifier (`<= 1.67e-7 p.u.`, `< 0.000004%` cost gap) |
+| **[`optcert`](https://github.com/qedentresearch/optcert)** | Compilers / Verification | Z3-`UNSAT` + `perf_event_open` PMU cross-compiler (GCC + Clang + `llvm-mca`) superoptimizer with honest Class A/B separation & negative controls | 6 standalone Z3 `UNSAT` verifiers + 1.2M C checks + upstream `zlib-ng` PR |
+| **[`bandalign`](https://github.com/qedentresearch/bandalign)** | Genomics / Algorithms | Exact single-header C++20 `SeedCert-AStarWFA` + AVX-512BW banded Gotoh aligner: **301.9 GCUPS** (`1.6 kb`), **381.2 GCUPS** (`512 kb`, **1.80×** over v2, exact CIGAR traceback) | 223,190 bit-exact cases + 500 adversarial traps + ASan/UBSan + green CI |
+| **[`mx-optrot-32`](https://github.com/qedentresearch/mx-optrot-32)** | AI Quantization | Exact Binary Grid-Difference Theorem + `FWHT32` for OCP MXFP4: **-89.1% PPL loss** vs OCP RTN (`SmolLM2-135M`), **-41% to -68% NMSE** on real `Qwen2.5-7B` weights | 1M-block (128M encodings) bit-exact AVX-512 verification (`0` NaN/Inf) |
+| **[`network-flow-lean4`](https://github.com/qedentresearch/network-flow-lean4)** | Formal Verification | 2,399 LOC (`0` `sorry`) Lean 4 formalization of `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem | Zero-`sorry` Lean 4 build |
 
 ---
 
@@ -51,23 +51,23 @@
 
 ---
 
-### Mathematical Witness Archive ([`witnessresearch/witnesses`](https://github.com/witnessresearch/witnesses))
+### Mathematical Witness Archive ([`witnessresearch/witnesses`](https://github.com/qedentresearch/witnesses))
 
 ```bash
-git clone https://github.com/witnessresearch/witnesses.git && bash witnesses/verify_all.sh
+git clone https://github.com/qedentresearch/witnesses.git && bash witnesses/verify_all.sh
 ```
 
 | Exhibit | Domain | Certified Result | Verification |
 | :--- | :--- | :--- | :--- |
-| **[`[92, 9, 66]_8` Linear Code](https://github.com/witnessresearch/witnesses/tree/main/01_codetables_F8_92_9_66)** | Coding Theory | Bordered 13-QC code over $\mathbb{F}_8$ improving `codetables.de` lower bound (`65 → 66`); `A_66 = 4732` | Exhaustive $8^9 - 1$ C++ check + Magma script |
-| **[12 Equal-Circle Packings](https://github.com/witnessresearch/witnesses/tree/main/02_packomania_12_records)** | Discrete Geometry | 8 unit-square (`csq746..947`) & 4 unit-circle (`cci936..1087`) Packomania candidates | 60-digit exact `Decimal`, `11,075` circles, `5,169,978` pairs, `0` overlaps |
-| **[24 Optimal $(n, w, 1)$-OOCs](https://github.com/witnessresearch/witnesses/tree/main/03_ooc_24_records)** | Combinatorial Designs | Johnson-bound packings for $w \in \{5, 6, 7\}$ incl. $n \in \{143, 144, 146, 163, 167\}$ | `0` cyclic difference collisions, `24/24` SHA-256 match |
-| **[11 Low-PSL Sequences](https://github.com/witnessresearch/witnesses/tree/main/04_low_psl_11_records)** | Sequence Design | `PSL = 11` to `N = 311`, `PSL = 12` to `N = 352`, `PSL = 13` at `N ∈ {390, 400, 405}` | Exact integer autocorrelation across `3,855` lags |
-| **[28 Finite $B_3$ & $B_2[g]$ Sets](https://github.com/witnessresearch/witnesses/tree/main/05_sidon_28_records)** | Additive Combinatorics | 10 $B_3$ (`k = 29..38`, `D(29) ≤ 15504`, `D(30) ≤ 17023`), 12 $B_2[2]$, 6 $B_2[3]$ | Exhaustive unordered $h$-sum multiplicity check |
-| **[15 3-AP-Free Sets ($r_3$)](https://github.com/witnessresearch/witnesses/tree/main/06_r3_15_records)** | Additive Combinatorics | 10 modular sets (incl. `m(81) ≤ 825`) & 5 integer milestones (`a(78) ≤ 470` to `a(1024) ≤ 25948`) | Exhaustive check over `744,133` pairs (`0` violations) |
-| **[Signed Ramsey Two-Graphs](https://github.com/witnessresearch/witnesses/tree/main/07_signed_ramsey_twographs)** | Algebraic Combinatorics | $r_\pm(5, 8) \ge 29$ ($\mathrm{Sp}(6,2)$ verified in CI) + archived C++ constructors for $\mathrm{PGU}_3(3)$ and Conway $\mathrm{Co}_3$ ($r_\pm(7, 24) \ge 277$) | All-28-root Python CI check (`verify_r58_sp6_t8.py`) + C++ source |
-| **[Erdős #301 / OEIS `A390394`](https://github.com/witnessresearch/witnesses/tree/main/08_erdos_301_a390394)** | Egyptian Fractions | Verified feasible lower bounds $a(72..77) \ge 53, 54, 55, 55, 56, 56$ (matches live OEIS through $n = 74$; witnesses alone do not prove upper bounds/optimality for $n \ge 75$) | Exact Python `Fraction` + $p$-adic / MITM feasibility check only |
-| **[Erdős #1052 (Unitary Perfect)](https://github.com/witnessresearch/witnesses/tree/main/09_erdos_1052_unitary_perfect)** | Number Theory | Archived C++20 B&B solver (`solve_1052.cpp`, run externally to $B = 10^9$); CI checks the 5 known solutions and a pure-Python spot-check to $B = 10^5$ | 67-line Python CI check ($10^5$ spot-check) + C++20 solver source |
+| **[`[92, 9, 66]_8` Linear Code](https://github.com/qedentresearch/witnesses/tree/main/01_codetables_F8_92_9_66)** | Coding Theory | Bordered 13-QC code over $\mathbb{F}_8$ improving `codetables.de` lower bound (`65 → 66`); `A_66 = 4732` | Exhaustive $8^9 - 1$ C++ check + Magma script |
+| **[12 Equal-Circle Packings](https://github.com/qedentresearch/witnesses/tree/main/02_packomania_12_records)** | Discrete Geometry | 8 unit-square (`csq746..947`) & 4 unit-circle (`cci936..1087`) Packomania candidates | 60-digit exact `Decimal`, `11,075` circles, `5,169,978` pairs, `0` overlaps |
+| **[24 Optimal $(n, w, 1)$-OOCs](https://github.com/qedentresearch/witnesses/tree/main/03_ooc_24_records)** | Combinatorial Designs | Johnson-bound packings for $w \in \{5, 6, 7\}$ incl. $n \in \{143, 144, 146, 163, 167\}$ | `0` cyclic difference collisions, `24/24` SHA-256 match |
+| **[11 Low-PSL Sequences](https://github.com/qedentresearch/witnesses/tree/main/04_low_psl_11_records)** | Sequence Design | `PSL = 11` to `N = 311`, `PSL = 12` to `N = 352`, `PSL = 13` at `N ∈ {390, 400, 405}` | Exact integer autocorrelation across `3,855` lags |
+| **[28 Finite $B_3$ & $B_2[g]$ Sets](https://github.com/qedentresearch/witnesses/tree/main/05_sidon_28_records)** | Additive Combinatorics | 10 $B_3$ (`k = 29..38`, `D(29) ≤ 15504`, `D(30) ≤ 17023`), 12 $B_2[2]$, 6 $B_2[3]$ | Exhaustive unordered $h$-sum multiplicity check |
+| **[15 3-AP-Free Sets ($r_3$)](https://github.com/qedentresearch/witnesses/tree/main/06_r3_15_records)** | Additive Combinatorics | 10 modular sets (incl. `m(81) ≤ 825`) & 5 integer milestones (`a(78) ≤ 470` to `a(1024) ≤ 25948`) | Exhaustive check over `744,133` pairs (`0` violations) |
+| **[Signed Ramsey Two-Graphs](https://github.com/qedentresearch/witnesses/tree/main/07_signed_ramsey_twographs)** | Algebraic Combinatorics | $r_\pm(5, 8) \ge 29$ ($\mathrm{Sp}(6,2)$ verified in CI) + archived C++ constructors for $\mathrm{PGU}_3(3)$ and Conway $\mathrm{Co}_3$ ($r_\pm(7, 24) \ge 277$) | All-28-root Python CI check (`verify_r58_sp6_t8.py`) + C++ source |
+| **[Erdős #301 / OEIS `A390394`](https://github.com/qedentresearch/witnesses/tree/main/08_erdos_301_a390394)** | Egyptian Fractions | Verified feasible lower bounds $a(72..77) \ge 53, 54, 55, 55, 56, 56$ (matches live OEIS through $n = 74$; witnesses alone do not prove upper bounds/optimality for $n \ge 75$) | Exact Python `Fraction` + $p$-adic / MITM feasibility check only |
+| **[Erdős #1052 (Unitary Perfect)](https://github.com/qedentresearch/witnesses/tree/main/09_erdos_1052_unitary_perfect)** | Number Theory | Archived C++20 B&B solver (`solve_1052.cpp`, run externally to $B = 10^9$); CI checks the 5 known solutions and a pure-Python spot-check to $B = 10^5$ | 67-line Python CI check ($10^5$ spot-check) + C++20 solver source |
 
 ---
 
