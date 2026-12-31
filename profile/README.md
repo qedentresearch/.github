@@ -36,8 +36,18 @@
 | **[`mx-optrot-32`](https://github.com/qedentresearch/mx-optrot-32)** | AI Quantization | Exact Binary Grid-Difference Theorem + `FWHT32` for OCP MXFP4: **-89.1% PPL loss** vs OCP RTN (`SmolLM2-135M`), **-41% to -68% NMSE** on real `Qwen2.5-7B` weights | 1M-block (128M encodings) bit-exact AVX-512 verification (`0` NaN/Inf) |
 | **[`leo-conjunction-avx512`](https://github.com/qedentresearch/leo-conjunction-avx512)** | Aerospace / SIMD | Branchless AVX-512F Vallado SGP4 all-pairs screener on **17,605 live CelesTrak satellites** (**1.56T pair-epochs** in 7.8 min on 2 cores, **25.45 µm** SGP4 parity) | 15,000-state parity vs `python-sgp4` + SHA-256 live catalog |
 | **[`certcbf-512`](https://github.com/qedentresearch/certcbf-512)** | Robotics / Safety | Zero-allocation **3.36 µs** AVX-512F robust HO-CBF + 16-gen zonotope quadrotor safety filter (**0.01%** vs 17.46% standard CBF across 10,000 6-DOF flights) | **7/7 Z3 `UNSAT`** lemmas + ASan/UBSan + `perf_event_open` PMU |
-| **[`us-hospital-price-audit`](https://github.com/qedentresearch/us-hospital-price-audit)** | Public Data / Econ | Econometric audit of **3,199 US hospitals ($644.5B billed)** + **14 live 2026 CMS MRFs (11M+ rows)** exposing Pittsburgh system HHI `4,520` & within-metro spreads | Official CMS DY2024 + live `/cms-hpt.txt` MRFs + `SHA256SUMS` |
 | **[`network-flow-lean4`](https://github.com/qedentresearch/network-flow-lean4)** | Formal Verification | 2,399 LOC (`0` `sorry`) Lean 4 formalization of `FlowNetwork`, residual graphs, Ford–Fulkerson + integrality, Max-Flow Min-Cut, Edmonds–Karp, and Menger's theorem | Zero-`sorry` Lean 4 build |
+
+---
+
+### Empirical Public-Data & Econometric Audits
+
+| Repository | Domain | Verified Finding | Primary Federal / Public Data |
+| :--- | :--- | :--- | :--- |
+| **[`faa-private-jet-audit`](https://github.com/qedentresearch/faa-private-jet-audit)** | Aviation / Policy | **968 US business jets** at one Utah suite, **1,216** Section 803 privacy redactions, **14.4%** of flights `<150 mi` (`29.5×–53.7×` commercial CO₂/pkm) | 320,248 live Dec 2026 FAA records + 2.67M OpenSky ADS-B flights |
+| **[`usda-dollar-store-audit`](https://github.com/qedentresearch/usda-dollar-store-audit)** | Food Access / Econ | Dollar-store-dominated US counties rose **78×** (`20 → 1,564`; **80%** of Appalachia); Callaway–Sant'Anna DiD proves **+12.2 pp** 5-yr local grocery exit jump (`p = 3.7e-6`) | All 703,441 USDA SNAP retailer records (2005–2026) |
+| **[`congress-stock-alpha-audit`](https://github.com/qedentresearch/congress-stock-alpha-audit)** | Finance / Governance | **0%** aggregate alpha (`+0.18%`, `p = 0.55`), but **+1.54%** 60-day own-committee jurisdiction alpha (`p = 0.011`; survives FF3, within-member FE, 10k permutations `p = 0.0002`) | 61,405 House/Senate PTR trades (2020–2026) + 116th–119th rosters |
+| **[`us-hospital-price-audit`](https://github.com/qedentresearch/us-hospital-price-audit)** | Healthcare / Econ | **4×–28.7×** within-metro charge spreads, Pittsburgh system HHI **4,520** (UPMC `8.63×` vs AHN `4.64×`), live MRF commercial gaps 3 miles apart | 3,199 US hospitals (`$644.5B` billed) + 14 live 2026 CMS MRFs (`11M+` rows) |
 
 ---
 
