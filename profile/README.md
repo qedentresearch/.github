@@ -22,6 +22,20 @@
 
 ---
 
+### Frontier World Records & Certified Scientific Discovery
+
+| Repository | Domain | Verified Result | Verification |
+| :--- | :--- | :--- | :--- |
+| **[`covering-code-k2-18-2`](https://github.com/qedentresearch/covering-code-k2-18-2)** | Coding Theory (**World Record**) | **New verified world record $K_2(18, 2) \le 2902$** — beats live 2026 `leapsinbounds.org` record (`2912`) by **10 codewords** & Kéri table (`2944`) by **42 codewords** | Exhaustive 32-line Python check across all $2^{18} = 262{,}144$ vectors (`0` uncovered) |
+| **[`quantum-tcount-avx512`](https://github.com/qedentresearch/quantum-tcount-avx512)** | Quantum Synthesis | AVX-512 bilinear-seeded $\mathbb{F}_2$ 3-tensor Clifford+$T$ optimizer: cuts 15 `meamy/feynman` benchmarks from **5,352 → 1,865** (**−65.2%**, **−30.4%** vs PyZX, **−25.2%** vs TODD) | **15/15 bit-exact** (full $2^n$ unitary, $\mathbb{Z}_8$ ANF, path-sum signature, `0` errors) |
+| **[`threebody-cap-kantorovich`](https://github.com/qedentresearch/threebody-cap-kantorovich)** | Celestial Mechanics | **75** unequal-mass planar & 3D 3-body periodic orbits (incl. fully asymmetric `(1, 0.8, 0.6)` to $10^{-52}$) + **8 rigorous 55-digit `mpmath.iv` Kantorovich existence proofs** | Verified Picard–Lindelöf enclosures, safety margins up to **$1.24 \times 10^{19}$** |
+| **[`gaia-hvs-avx512`](https://github.com/qedentresearch/gaia-hvs-avx512)** | Astrophysics / HPC | Pure AVX-512 symplectic 10,000-MC Milky Way orbit engine (`83.7k orbits/s`) on live ESA Gaia DR3 + **Bailer-Jones (2021)** audit isolating **2 Gold uncatalogued unbound stars** (`3045199368411201280`, `2106311133727343872`) | Blind recovery of 10 literature HVSs + live GAVO `gedr3dist.main` audit + 3D HTML viewer |
+| **[`nbody-4-5-certified-orbits`](https://github.com/qedentresearch/nbody-4-5-certified-orbits)** | $N$-Body Dynamics | **9** 60-digit certified 4-/5-body periodic orbits (incl. **2 strictly linearly stable** unequal-mass 4-body `7:9` double-binaries & 3D 5-body hip-hops) | Quad-Double defects $\le 1.02 \times 10^{-55}$ + Interval Krawczyk $Z_1 \ll 1$ + 3D viewer |
+| **[`matmul-333-55adds`](https://github.com/qedentresearch/matmul-333-55adds)** | Algebraic Complexity | Unseeded AVX-512 $\mathbb{F}_2$ flip-graph + Z3 lifting independently matching the July 2026 **55-addition `<3,3,3>` rank-23** SOTA with a distinct `(14, 14, 27)` split | **729/729** exact integer Brent identities + SymPy symbolic SLP verification |
+| **[`busy-beaver-cert`](https://github.com/qedentresearch/busy-beaver-cert)** | Formal Verification | AVX-512 CTL prover + **$1.33 \times 10^{13}\times$** quadratic-series Collatz accelerator (`BB(3,3)` $1.19 \times 10^{14}$ steps in `0.9 ms`) + **149-line zero-trust Python checker** | **590/590** independently verified certificates (`0` failures) |
+
+---
+
 ### Flagship Open-Source Systems & Formal Verification
 
 | Repository | Domain | Verified Result | Verification |
@@ -44,6 +58,9 @@
 
 | Repository | Domain | Verified Finding | Primary Federal / Public Data |
 | :--- | :--- | :--- | :--- |
+| **[`scotus-link-rot-2026`](https://github.com/qedentresearch/scotus-link-rot-2026)** | Law / Web Archival | **55.5%** federal judicial link rot (`70.8%` in 1996–2013 Harvard SCOTUS cohort, `53.9%` `.gov` broken, **8 hijacked domains** in binding precedent, 9.62-yr half-life) | 1,740 URLs across SCOTUS Vol. 513–609+ & 7,129 Federal Circuit opinions |
+| **[`airline-schedule-padding`](https://github.com/qedentresearch/airline-schedule-padding)** | Aviation / Econ | **+15.65 min** same-route block-time inflation (1995→2026; `+8.56m` taxi, `+5.12m` pure padding); grading 2026 flights on 1995 schedules drops OTP **−17.42 pp** | **10,704,290** completed US DOT BTS flights (20 seasonally matched releases) |
+| **[`uspto-examiner-lottery`](https://github.com/qedentresearch/uspto-examiner-lottery)** | IP Law / Econ | **30.94 pp** Empirical Bayes examiner allowance spread (`94.6%` signal; **33.2 pp** in AI `CPC G06N`), **−19.79 pp** Micro Entity penalty before the *identical examiner* | **4,953,612** official USPTO PatEx + 2021–2026 Patent File Wrapper filings |
 | **[`faa-private-jet-audit`](https://github.com/qedentresearch/faa-private-jet-audit)** | Aviation / Policy | **968 US business jets** at one Utah suite, **1,216** Section 803 privacy redactions, **14.4%** of flights `<150 mi` (`29.5×–53.7×` commercial CO₂/pkm) | 320,248 live Dec 2026 FAA records + 2.67M OpenSky ADS-B flights |
 | **[`usda-dollar-store-audit`](https://github.com/qedentresearch/usda-dollar-store-audit)** | Food Access / Econ | Dollar-store-dominated US counties rose **78×** (`20 → 1,564`; **80%** of Appalachia); Callaway–Sant'Anna DiD proves **+12.2 pp** 5-yr local grocery exit jump (`p = 3.7e-6`) | All 703,441 USDA SNAP retailer records (2005–2026) |
 | **[`congress-stock-alpha-audit`](https://github.com/qedentresearch/congress-stock-alpha-audit)** | Finance / Governance | **0%** aggregate alpha (`+0.18%`, `p = 0.55`), but **+1.54%** 60-day own-committee jurisdiction alpha (`p = 0.011`; survives FF3, within-member FE, 10k permutations `p = 0.0002`) | 61,405 House/Senate PTR trades (2020–2026) + 116th–119th rosters |
@@ -64,7 +81,7 @@
 
 ---
 
-### Mathematical Witness Archive ([`witnessresearch/witnesses`](https://github.com/qedentresearch/witnesses))
+### Mathematical Witness Archive ([`qedentresearch/witnesses`](https://github.com/qedentresearch/witnesses))
 
 ```bash
 git clone https://github.com/qedentresearch/witnesses.git && bash witnesses/verify_all.sh
